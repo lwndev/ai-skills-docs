@@ -1,430 +1,271 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://code.claude.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # Use Claude Code in VS Code
 
-> Install and configure the Claude Code extension for VS Code. Get AI coding assistance with inline diffs, @-mentions, plan review, and keyboard shortcuts.
+> Install the Claude Code extension for VS Code or Cursor, sign in, and have your first conversation with Claude in a chat panel beside your files.
+
+The Claude Code extension adds a chat panel to VS Code, next to the files you're working on. Claude can read, create, and edit files in your project and run commands, whether you're writing code, documentation, or notes. You can review its plans and edits in the editor.
+
+The extension is the recommended way to use Claude Code in VS Code, and you can also install it in Cursor and other editors built on VS Code.
+
+The other VS Code extension pages cover these topics:
+
+* [Use the VS Code extension](https://code.claude.com/docs/en/vs-code-guide.md)
+  * [Parts of the VS Code extension](https://code.claude.com/docs/en/vs-code-guide.md#other-ways-to-open-claude-code)
+  * [Chat with Claude](https://code.claude.com/docs/en/vs-code-guide.md#use-the-chat-panel)
+  * [Attach files, switch models, and run commands](https://code.claude.com/docs/en/vs-code-guide.md#use-the-prompt-box)
+  * [Add context to a prompt](https://code.claude.com/docs/en/vs-code-guide.md#add-context-to-a-prompt)
+  * [Keep your selection and open file out of your messages](https://code.claude.com/docs/en/vs-code-guide.md#keep-your-selection-and-open-file-out-of-your-messages)
+  * [Let Claude read your terminal commands and open tabs](https://code.claude.com/docs/en/vs-code-guide.md#let-claude-read-your-terminal-commands-and-open-tabs)
+  * [Have Claude ask first, or turn off terminal and tab access](https://code.claude.com/docs/en/vs-code-guide.md#control-access-to-your-terminal-and-tabs)
+  * [Queue a message while Claude works](https://code.claude.com/docs/en/vs-code-guide.md#queue-a-message-while-claude-works)
+  * [Change the model and effort level](https://code.claude.com/docs/en/vs-code-guide.md#change-the-model-and-effort-level)
+  * [Work with Claude's responses](https://code.claude.com/docs/en/vs-code-guide.md#work-with-responses)
+  * [View diagrams in responses](https://code.claude.com/docs/en/vs-code-guide.md#mermaid-diagrams-in-responses)
+  * [Check context usage and the prompt cache](https://code.claude.com/docs/en/vs-code-guide.md#prompt-box-indicators)
+  * [Control and review edits](https://code.claude.com/docs/en/vs-code-guide.md#review-and-undo-edits)
+  * [Switch permission modes](https://code.claude.com/docs/en/vs-code-guide.md#switch-permission-modes)
+  * [Review a plan before Claude starts](https://code.claude.com/docs/en/vs-code-guide.md#review-a-plan)
+  * [Review a proposed edit](https://code.claude.com/docs/en/vs-code-guide.md#review-a-proposed-edit)
+  * [Review changes after Claude edits](https://code.claude.com/docs/en/vs-code-guide.md#review-a-sessions-changes)
+  * [Rewind with checkpoints](https://code.claude.com/docs/en/vs-code-guide.md#rewind-with-checkpoints)
+  * [Commit changes and open a pull request](https://code.claude.com/docs/en/vs-code-guide.md#commit-changes-and-open-a-pull-request)
+  * [Edit Jupyter notebooks](https://code.claude.com/docs/en/vs-code-guide.md#work-with-jupyter-notebooks)
+  * [Manage sessions and background tasks](https://code.claude.com/docs/en/vs-code-guide.md#manage-sessions)
+  * [Resume past conversations](https://code.claude.com/docs/en/vs-code-guide.md#resume-past-conversations)
+  * [Find a missing session](https://code.claude.com/docs/en/vs-code-guide.md#find-a-missing-session)
+  * [Resume cloud sessions from claude.ai](https://code.claude.com/docs/en/vs-code-guide.md#resume-cloud-sessions-from-claude-ai)
+  * [Run multiple conversations](https://code.claude.com/docs/en/vs-code-guide.md#run-multiple-conversations)
+  * [Check on subagents and background tasks](https://code.claude.com/docs/en/vs-code-guide.md#monitor-background-processes)
+  * [Move a running command or subagent to the background](https://code.claude.com/docs/en/vs-code-guide.md#move-a-running-command-or-subagent-to-the-background)
+  * [Rename, archive, or delete a session](https://code.claude.com/docs/en/vs-code-guide.md#archive-or-restore-a-session)
+  * [Organize sessions into groups](https://code.claude.com/docs/en/vs-code-guide.md#organize-sessions-into-groups)
+  * [Filter the sessions list](https://code.claude.com/docs/en/vs-code-guide.md#filter-the-sessions-list)
+  * [Continue conversations after a reload](https://code.claude.com/docs/en/vs-code-guide.md#continue-conversations-after-a-reload)
+  * [Connect MCP servers, plugins, and Chrome](https://code.claude.com/docs/en/vs-code-guide.md#connect-mcp-servers-plugins-and-chrome)
+  * [Connect to external tools with MCP](https://code.claude.com/docs/en/vs-code-guide.md#connect-to-external-tools-with-mcp)
+  * [Manage plugins](https://code.claude.com/docs/en/vs-code-guide.md#manage-plugins)
+  * [Automate browser tasks with Chrome](https://code.claude.com/docs/en/vs-code-guide.md#automate-browser-tasks-with-chrome)
+* [VS Code extension settings and shortcuts](https://code.claude.com/docs/en/vs-code-settings.md)
+  * [Change common settings](https://code.claude.com/docs/en/vs-code-settings.md#change-common-settings)
+  * [Turn the New Look setting on or off](https://code.claude.com/docs/en/vs-code-settings.md#turn-the-new-look-on-or-off)
+  * [Controls that depend on the New Look setting](https://code.claude.com/docs/en/vs-code-settings.md#differences-with-new-look-off)
+  * [Choose where the chat panel opens](https://code.claude.com/docs/en/vs-code-settings.md#choose-where-claude-lives)
+  * [Change the chat panel's font](https://code.claude.com/docs/en/vs-code-settings.md#change-the-font)
+  * [Keep selections in excluded or gitignored files out of your messages](https://code.claude.com/docs/en/vs-code-settings.md#selected-text-from-excluded-or-ignored-files)
+  * [Use or turn off suggested prompts](https://code.claude.com/docs/en/vs-code-settings.md#use-or-turn-off-suggested-prompts)
+  * [VS Code extension settings](https://code.claude.com/docs/en/vs-code-settings.md#extension-settings)
+  * [Permission and context settings](https://code.claude.com/docs/en/vs-code-settings.md#permission-and-context-settings)
+  * [Appearance settings](https://code.claude.com/docs/en/vs-code-settings.md#appearance-settings)
+  * [Keyboard and session settings](https://code.claude.com/docs/en/vs-code-settings.md#keyboard-and-session-settings)
+  * [Startup settings](https://code.claude.com/docs/en/vs-code-settings.md#startup-settings)
+  * [Use the prompt box's command menu](https://code.claude.com/docs/en/vs-code-settings.md#command-menu)
+  * [VS Code commands and shortcuts](https://code.claude.com/docs/en/vs-code-settings.md#vs-code-commands-and-shortcuts)
+  * [Commands to open and navigate Claude Code](https://code.claude.com/docs/en/vs-code-settings.md#commands-to-open-and-navigate-claude-code)
+  * [Commands for prompts and edits](https://code.claude.com/docs/en/vs-code-settings.md#commands-for-prompts-and-edits)
+  * [Commands for sessions, logs, and sign-out](https://code.claude.com/docs/en/vs-code-settings.md#commands-for-sessions-logs-and-sign-out)
+  * [Use a screen reader](https://code.claude.com/docs/en/vs-code-settings.md#use-a-screen-reader)
+  * [Move through a conversation with a screen reader](https://code.claude.com/docs/en/vs-code-settings.md#move-through-a-conversation-with-a-screen-reader)
+  * [Use the keyboard to change where an approval is saved](https://code.claude.com/docs/en/vs-code-settings.md#change-where-a-permission-approval-is-saved)
+  * [Connect the Claude Code CLI, scripts, and links to VS Code](https://code.claude.com/docs/en/vs-code-settings.md#use-the-cli-and-launch-links)
+  * [VS Code extension vs. Claude Code CLI](https://code.claude.com/docs/en/vs-code-settings.md#vs-code-extension-vs-claude-code-cli)
+  * [Run the Claude Code CLI with VS Code](https://code.claude.com/docs/en/vs-code-settings.md#run-cli-in-vs-code)
+  * [Continue a chat panel conversation in the CLI](https://code.claude.com/docs/en/vs-code-settings.md#continue-a-conversation-in-the-cli)
+  * [Switch to terminal mode](https://code.claude.com/docs/en/vs-code-settings.md#switch-to-terminal-mode)
+  * [How the Claude Code CLI connects to VS Code](https://code.claude.com/docs/en/vs-code-settings.md#the-built-in-ide-mcp-server)
+  * [Editor context the CLI sends](https://code.claude.com/docs/en/vs-code-settings.md#editor-context-the-cli-sends)
+  * [Connection security for the IDE MCP server](https://code.claude.com/docs/en/vs-code-settings.md#ide-server-connection-security)
+  * [Tools on the IDE MCP server](https://code.claude.com/docs/en/vs-code-settings.md#ide-server-tools)
+  * [Match the VS Code diagnostics tools in hooks and permission rules](https://code.claude.com/docs/en/vs-code-settings.md#cover-diagnostics-in-hooks-and-permission-rules)
+  * [Confirm Jupyter notebook cell runs](https://code.claude.com/docs/en/vs-code-settings.md#confirm-notebook-cell-runs)
+  * [Open a Claude Code tab from other tools](https://code.claude.com/docs/en/vs-code-settings.md#launch-a-vs-code-tab-from-other-tools)
+  * [Share a plugin install link](https://code.claude.com/docs/en/vs-code-settings.md#share-a-plugin-install-link)
+  * [Disable or uninstall the VS Code extension](https://code.claude.com/docs/en/vs-code-settings.md#uninstall-the-extension)
+* [Troubleshoot the VS Code extension](https://code.claude.com/docs/en/vs-code-troubleshooting.md)
+  * [Look up an error message](https://code.claude.com/docs/en/vs-code-troubleshooting.md#fix-common-issues)
+  * [A button or command is missing](https://code.claude.com/docs/en/vs-code-troubleshooting.md#a-button-or-command-is-missing)
+  * [Fix install, startup, and sign-in problems](https://code.claude.com/docs/en/vs-code-troubleshooting.md#fix-startup-and-sign-in-problems)
+  * [You can't install the VS Code extension](https://code.claude.com/docs/en/vs-code-troubleshooting.md#extension-wont-install)
+  * [Claude icon not visible](https://code.claude.com/docs/en/vs-code-troubleshooting.md#spark-icon-not-visible)
+  * [The chat panel is blank or couldn't load](https://code.claude.com/docs/en/vs-code-troubleshooting.md#the-chat-panel-is-blank-or-couldn%E2%80%99t-load)
+  * [The chat panel asks you to sign in](https://code.claude.com/docs/en/vs-code-troubleshooting.md#the-panel-asks-you-to-sign-in)
+  * [Claude doesn't respond](https://code.claude.com/docs/en/vs-code-troubleshooting.md#claude-code-never-responds)
+  * [Fix session problems](https://code.claude.com/docs/en/vs-code-troubleshooting.md#fix-session-problems)
+  * [A conversation is still open somewhere else](https://code.claude.com/docs/en/vs-code-troubleshooting.md#the-conversation-is-still-open-somewhere-else)
+  * [A resumed conversation is blank at first](https://code.claude.com/docs/en/vs-code-troubleshooting.md#a-resumed-conversation-is-blank-at-first)
+  * [A conversation freezes or was not reopened](https://code.claude.com/docs/en/vs-code-troubleshooting.md#a-conversation-was-not-reopened)
+  * [Plan mode is off after you resume](https://code.claude.com/docs/en/vs-code-troubleshooting.md#plan-mode-is-off-after-you-resume)
+  * [Run in background is missing under a subagent](https://code.claude.com/docs/en/vs-code-troubleshooting.md#the-run-in-background-action-is-missing-under-a-subagent)
+  * [Claude can't see your terminal commands or open tabs](https://code.claude.com/docs/en/vs-code-troubleshooting.md#troubleshoot-access-to-your-terminal-and-tabs)
+  * [Fix keyboard shortcuts](https://code.claude.com/docs/en/vs-code-troubleshooting.md#fix-keyboard-shortcuts)
+  * [Cmd+Esc does nothing on macOS](https://code.claude.com/docs/en/vs-code-troubleshooting.md#cmd-esc-does-nothing-on-macos)
+  * [Ctrl+J adds a new line in the prompt box](https://code.claude.com/docs/en/vs-code-troubleshooting.md#ctrl-j-adds-a-new-line-in-the-prompt-box)
+  * [Dictation or the Cloud tab fails behind a TLS-inspecting proxy](https://code.claude.com/docs/en/vs-code-troubleshooting.md#dictation-or-the-web-tab-fails-behind-a-tls-inspecting-proxy)
+  * [Math in a response shows as code instead of an equation](https://code.claude.com/docs/en/vs-code-troubleshooting.md#a-formula-shows-as-raw-latex)
+  * [VS Code extension returns after an uninstall](https://code.claude.com/docs/en/vs-code-troubleshooting.md#an-uninstalled-extension-comes-back)
+  * [Remove data after you uninstall the VS Code extension](https://code.claude.com/docs/en/vs-code-troubleshooting.md#remove-leftover-data)
+  * [Report a problem](https://code.claude.com/docs/en/vs-code-troubleshooting.md#report-a-problem)
+  * [Feedback is turned off](https://code.claude.com/docs/en/vs-code-troubleshooting.md#feedback-is-turned-off)
 
-<img src="https://mintcdn.com/claude-code/-YhHHmtSxwr7W8gy/images/vs-code-extension-interface.jpg?fit=max&auto=format&n=-YhHHmtSxwr7W8gy&q=85&s=300652d5678c63905e6b0ea9e50835f8" alt="VS Code editor with the Claude Code extension panel open on the right side, showing a conversation with Claude" width="2500" height="1155" data-path="images/vs-code-extension-interface.jpg" />
+## Install the VS Code extension
 
-The VS Code extension provides a native graphical interface for Claude Code, integrated directly into your IDE. This is the recommended way to use Claude Code in VS Code.
+To install the Claude Code extension for VS Code, select your editor, then click **Install** on the page that opens:
 
-With the extension, you can review and edit Claude's plans before accepting them, auto-accept edits as they're made, @-mention files with specific line ranges from your selection, access conversation history, and open multiple conversations in separate tabs or windows.
+> [card] [Install for VS Code](vscode:extension/anthropic.claude-code)
 
-## Prerequisites
+> [card] [Install for Cursor](cursor:extension/anthropic.claude-code)
 
-Before installing, make sure you have:
+You can also search for "Claude Code" in your editor's Extensions view, or get it from [Open VSX](https://open-vsx.org/extension/Anthropic/claude-code) for other editors built on VS Code.
 
-* VS Code 1.98.0 or higher
-* An Anthropic account (you'll sign in when you first open the extension). If you're using a third-party provider like Amazon Bedrock or Google Vertex AI, see [Use third-party providers](#use-third-party-providers) instead.
+> [!NOTE]
+>
+> Extension marketplaces are third-party software, which Anthropic doesn't endorse, maintain, or audit. Anthropic submits extensions for publication to the Visual Studio Marketplace and Open VSX Registry.
 
-<Tip>
-  The extension includes the CLI (command-line interface), which you can access from VS Code's integrated terminal for advanced features. See [VS Code extension vs. Claude Code CLI](#vs-code-extension-vs-claude-code-cli) for details.
-</Tip>
+After you install the extension, [open Claude Code and sign in](#get-started).
 
-## Install the extension
+### Prerequisites
 
-Click the link for your IDE to install directly:
+To use the VS Code extension, you need the following:
 
-* [Install for VS Code](vscode:extension/anthropic.claude-code)
-* [Install for Cursor](cursor:extension/anthropic.claude-code)
+* VS Code 1.94.0 or later
+* A [paid Claude plan](https://claude.com/pricing) (Pro, Max, Ultra, Team, or Enterprise), or a [Claude Console](https://platform.claude.com/) account if you pay for API usage
 
-Or in VS Code, press `Cmd+Shift+X` (Mac) or `Ctrl+Shift+X` (Windows/Linux) to open the Extensions view, search for "Claude Code", and click **Install**.
+If your organization provides Claude through Amazon Bedrock, Google Cloud, Microsoft Foundry, or its own gateway, see [Sign in and check usage](#sign-in-and-check-usage).
 
-<Note>If the extension doesn't appear after installation, restart VS Code or run "Developer: Reload Window" from the Command Palette.</Note>
+## Start your first conversation
 
-## Get started
+The VS Code extension includes its own copy of Claude Code for the chat panel, so all that's left is to sign in.
 
-Once installed, you can start using Claude Code through the VS Code interface:
+> [!TIP]
+>
+> For a guided tour inside VS Code, open the Command Palette with `Cmd+Shift+P` (Mac) or `Ctrl+Shift+P` (Windows/Linux) and run **Claude Code: Open Walkthrough**.
 
-<Steps>
-  <Step title="Open the Claude Code panel">
-    Throughout VS Code, the Spark icon indicates Claude Code: <img src="https://mintcdn.com/claude-code/c5r9_6tjPMzFdDDT/images/vs-code-spark-icon.svg?fit=max&auto=format&n=c5r9_6tjPMzFdDDT&q=85&s=3ca45e00deadec8c8f4b4f807da94505" alt="Spark icon" style={{display: "inline", height: "0.85em", verticalAlign: "middle"}} width="16" height="16" data-path="images/vs-code-spark-icon.svg" />
+With a project open in VS Code, follow these steps to ask Claude a question and have it make an edit:
 
-    The quickest way to open Claude is to click the Spark icon in the **Editor Toolbar** (top-right corner of the editor). The icon only appears when you have a file open.
+**1. Open the chat panel**
 
-        <img src="https://mintcdn.com/claude-code/mfM-EyoZGnQv8JTc/images/vs-code-editor-icon.png?fit=max&auto=format&n=mfM-EyoZGnQv8JTc&q=85&s=eb4540325d94664c51776dbbfec4cf02" alt="VS Code editor showing the Spark icon in the Editor Toolbar" width="2796" height="734" data-path="images/vs-code-editor-icon.png" />
+Open any file, then click the Claude icon, an orange starburst, at the top right of the editor. If it's missing, see [Claude icon not visible](https://code.claude.com/docs/en/vs-code-troubleshooting.md#spark-icon-not-visible).
 
-    Other ways to open Claude Code:
+![Top of the VS Code editor with a file open and the Claude icon outlined at the top right](https://mintcdn.com/claude-code/ixJJjRL6jU0loJl0/images/vs-code-editor-icon.png?fit=max\&auto=format\&n=ixJJjRL6jU0loJl0\&q=85\&s=d06871283abe8fab813f7a5774b25be6)
 
-    * **Activity Bar**: click the Spark icon in the left sidebar to open the sessions list. Click any session to open it as a full editor tab, or start a new one. This icon is always visible in the Activity Bar.
-    * **Command Palette**: `Cmd+Shift+P` (Mac) or `Ctrl+Shift+P` (Windows/Linux), type "Claude Code", and select an option like "Open in New Tab"
-    * **Status Bar**: click **✱ Claude Code** in the bottom-right corner of the window. This works even when no file is open.
+**2. Sign in**
 
-    When you first open the panel, a **Learn Claude Code** checklist appears. Work through each item by clicking **Show me**, or dismiss it with the X. To reopen it later, uncheck **Hide Onboarding** in VS Code settings under Extensions → Claude Code.
+If the chat panel shows a sign-in screen, click **Claude.ai subscription** for a paid Claude plan, or [**Anthropic Console**](#sign-in-with-an-anthropic-account) if you pay for API usage. Finish signing in from your browser.
 
-    You can drag the Claude panel to reposition it anywhere in VS Code. See [Customize your workflow](#customize-your-workflow) for details.
-  </Step>
+**3. Ask a question**
 
-  <Step title="Send a prompt">
-    Ask Claude to help with your code or files, whether that's explaining how something works, debugging an issue, or making changes.
+Type a question in the [prompt box](https://code.claude.com/docs/en/vs-code-guide.md#use-the-prompt-box) at the bottom of the chat panel and press `Enter`. By default, Claude sees which file you have open and the text you select, and it can search and read the rest of your project to answer.
 
-    <Tip>Claude automatically sees your selected text. Press `Option+K` (Mac) / `Alt+K` (Windows/Linux) to also insert an @-mention reference (like `@file.ts#5-10`) into your prompt.</Tip>
+**4. Ask for an edit**
 
-    Here's an example of asking about a particular line in a file:
+Ask Claude to fix any typos in the open file. By default on v2.1.283 or later, conversations start in [auto mode](https://code.claude.com/docs/en/permission-modes.md#which-mode-a-session-starts-in), so Claude makes the edit without asking. To approve each edit first, [switch to Manual mode](https://code.claude.com/docs/en/vs-code-guide.md#switch-permission-modes).
 
-        <img src="https://mintcdn.com/claude-code/FVYz38sRY-VuoGHA/images/vs-code-send-prompt.png?fit=max&auto=format&n=FVYz38sRY-VuoGHA&q=85&s=ede3ed8d8d5f940e01c5de636d009cfd" alt="VS Code editor with lines 2-3 selected in a Python file, and the Claude Code panel showing a question about those lines with an @-mention reference" width="3288" height="1876" data-path="images/vs-code-send-prompt.png" />
-  </Step>
+This screenshot shows a conversation in the chat panel, beside an open file:
 
-  <Step title="Review changes">
-    When Claude wants to edit a file, it shows a side-by-side comparison of the original and proposed changes, then asks for permission. You can accept, reject, or tell Claude what to do instead.
+![VS Code editor with the chat panel open on the right side, showing a conversation with Claude](https://mintcdn.com/claude-code/ixJJjRL6jU0loJl0/images/vs-code-extension-interface.jpg?fit=max\&auto=format\&n=ixJJjRL6jU0loJl0\&q=85\&s=2177da3ae90f8b9c30b54771df93968f)
 
-        <img src="https://mintcdn.com/claude-code/FVYz38sRY-VuoGHA/images/vs-code-edits.png?fit=max&auto=format&n=FVYz38sRY-VuoGHA&q=85&s=e005f9b41c541c5c7c59c082f7c4841c" alt="VS Code showing a diff of Claude's proposed changes with a permission prompt asking whether to make the edit" width="3292" height="1876" data-path="images/vs-code-edits.png" />
-  </Step>
-</Steps>
+> [!NOTE]
+>
+> The screenshots show the default design for first-time installs in desktop VS Code as of v2.1.339. If your chat panel looks different, turn on the [**New Look** setting](https://code.claude.com/docs/en/vs-code-settings.md#turn-the-new-look-on-or-off).
 
-For more ideas on what you can do with Claude Code, see [Common workflows](/en/common-workflows).
+## VS Code extension features
 
-<Tip>
-  Run "Claude Code: Open Walkthrough" from the Command Palette for a guided tour of the basics.
-</Tip>
+After your first conversation, these are the main things you can do with the VS Code extension:
 
-## Use the prompt box
+* **[Chat with Claude](https://code.claude.com/docs/en/vs-code-guide.md#use-the-chat-panel)**: point Claude at files, switch models, and work with its responses.
+* **[Control and review edits](https://code.claude.com/docs/en/vs-code-guide.md#review-and-undo-edits)**: approve each edit, review a plan first, or undo changes.
+* **[Manage sessions and background tasks](https://code.claude.com/docs/en/vs-code-guide.md#manage-sessions)**: run conversations side by side and resume past ones.
+* **[Connect other tools](https://code.claude.com/docs/en/vs-code-guide.md#connect-mcp-servers-plugins-and-chrome)**: add [MCP servers](https://code.claude.com/docs/en/mcp.md) and [plugins](https://code.claude.com/docs/en/plugins/overview.md), or let Claude use Chrome.
+* **[Sign in and check usage](#sign-in-and-check-usage)**: switch accounts, use a provider, and see your usage.
 
-The prompt box supports several features:
+## Sign in and check usage
 
-* **Permission modes**: click the mode indicator at the bottom of the prompt box to switch modes. In normal mode, Claude asks permission before each action. In Plan mode, Claude describes what it will do and waits for approval before making changes. VS Code automatically opens the plan as a full markdown document where you can add inline comments to give feedback before Claude begins. In auto-accept mode, Claude makes edits without asking. Set the default in VS Code settings under `claudeCode.initialPermissionMode`.
-* **Command menu**: click `/` or type `/` to open the command menu. Options include attaching files, switching models, toggling extended thinking, and viewing plan usage (`/usage`). The Customize section provides access to MCP servers, hooks, memory, permissions, and plugins. Items with a terminal icon open in the integrated terminal.
-* **Context indicator**: the prompt box shows how much of Claude's context window you're using. Claude automatically compacts when needed, or you can run `/compact` manually.
-* **Extended thinking**: lets Claude spend more time reasoning through complex problems. Toggle it on via the command menu (`/`). See [Extended thinking](/en/common-workflows#use-extended-thinking-thinking-mode) for details.
-* **Multi-line input**: press `Shift+Enter` to add a new line without sending. This also works in the "Other" free-text input of question dialogs.
+You can use the VS Code extension with a claude.ai subscription, a Claude Console account, a [third-party provider](#use-third-party-providers), or your organization's [Claude apps gateway](#sign-in-to-a-claude-apps-gateway).
 
-### Reference files and folders
+### Sign in with an Anthropic account
 
-Use @-mentions to give Claude context about specific files or folders. When you type `@` followed by a file or folder name, Claude reads that content and can answer questions about it or make changes to it. Claude Code supports fuzzy matching, so you can type partial names to find what you need:
+To sign in, click the button for your account on the chat panel's sign-in screen, then finish in your browser:
 
-```text  theme={null}
-> Explain the logic in @auth (fuzzy matches auth.js, AuthService.ts, etc.)
-> What's in @src/components/ (include a trailing slash for folders)
-```
+* **Claude.ai subscription**: use a Pro, Max, Ultra, Team, or Enterprise plan
+* **Anthropic Console**: use a Claude Console account and pay for API usage. When you sign in, Claude Code creates an API key in your Console organization.
+* **Anthropic Console (no API key)**: if you see this button, you can pay for API usage [without creating an API key](https://code.claude.com/docs/en/authentication.md#sign-in-without-an-api-key)
 
-For large PDFs, you can ask Claude to read specific pages instead of the whole file: a single page, a range like pages 1-10, or an open-ended range like page 3 onward.
+If your browser doesn't open during sign-in, sign in at the URL shown in the chat panel. Back in VS Code, paste the authorization code you receive and click **Continue**.
 
-When you select text in the editor, Claude can see your highlighted code automatically. The prompt box footer shows how many lines are selected. Press `Option+K` (Mac) / `Alt+K` (Windows/Linux) to insert an @-mention with the file path and line numbers (e.g., `@app.ts#5-10`). Click the selection indicator to toggle whether Claude can see your highlighted text - the eye-slash icon means the selection is hidden from Claude.
+### Switch accounts or sign out
 
-You can also hold `Shift` while dragging files into the prompt box to add them as attachments. Click the X on any attachment to remove it from context.
+The VS Code extension and the [Claude Code CLI](https://code.claude.com/docs/en/vs-code-settings.md#vs-code-extension-vs-claude-code-cli) share one [saved login](https://code.claude.com/docs/en/authentication.md#credential-management). To see or change which account you're using, type `/` in the [prompt box](https://code.claude.com/docs/en/vs-code-guide.md#use-the-prompt-box) and select one of these entries:
 
-### Resume past conversations
+* **Status**: check which account you're signed in to
+* **Switch account**: open the sign-in screen and sign in with another account
+* **Sign out**: sign out of your Anthropic account. You also [lose saved MCP server logins and plugin secrets](https://code.claude.com/docs/en/troubleshoot-install.md#not-logged-in-or-token-expired).
 
-Click the dropdown at the top of the Claude Code panel to access your conversation history. You can search by keyword or browse by time (Today, Yesterday, Last 7 days, etc.). Click any conversation to resume it with the full message history. Hover over a session to reveal rename and remove actions: rename to give it a descriptive title, or remove to delete it from the list. For more on resuming sessions, see [Common workflows](/en/common-workflows#resume-previous-conversations).
+If you use a [third-party provider](#use-third-party-providers), you won't see the **Sign out** entry. In most cases, you won't see the **Switch account** entry either.
 
-### Resume remote sessions from Claude.ai
+### Use third-party providers
 
-If you use [Claude Code on the web](/en/claude-code-on-the-web), you can resume those remote sessions directly in VS Code. This requires signing in with **Claude.ai Subscription**, not Anthropic Console.
+By default, Claude Code connects directly to Anthropic's API. If you use Claude through Amazon Bedrock, Google Cloud's Agent Platform, or Microsoft Foundry, follow these steps to connect the VS Code extension to that provider:
 
-<Steps>
-  <Step title="Open Past Conversations">
-    Click the **Past Conversations** dropdown at the top of the Claude Code panel.
-  </Step>
+**1. Turn off the sign-in screen**
 
-  <Step title="Select the Remote tab">
-    The dialog shows two tabs: Local and Remote. Click **Remote** to see sessions from claude.ai.
-  </Step>
+Open the [**Disable Login Prompt** setting](vscode://settings/claudeCode.disableLoginPrompt), or search VS Code's settings for `claudeCode.disableLoginPrompt`, and check the box.
 
-  <Step title="Select a session to resume">
-    Browse or search your remote sessions. Click any session to download it and continue the conversation locally.
-  </Step>
-</Steps>
+**2. Set up your provider**
 
-<Note>
-  Only web sessions started with a GitHub repository appear in the Remote tab. Resuming loads the conversation history locally; changes are not synced back to claude.ai.
-</Note>
+Follow the guide for [Amazon Bedrock](https://code.claude.com/docs/en/amazon-bedrock.md), [Google Cloud's Agent Platform](https://code.claude.com/docs/en/google-vertex-ai.md), or [Microsoft Foundry](https://code.claude.com/docs/en/microsoft-foundry.md).
 
-## Customize your workflow
+**3. Save your provider's environment variables**
 
-Once you're up and running, you can reposition the Claude panel, run multiple sessions, or switch to terminal mode.
+Put the environment variables from your provider's guide in the [`env`](https://code.claude.com/docs/en/settings-reference#env) block of `~/.claude/settings.json` so the extension and the [Claude Code CLI](https://code.claude.com/docs/en/vs-code-settings.md#vs-code-extension-vs-claude-code-cli) both get them. `CLAUDE_CODE_USE_FOUNDRY` is one example.
 
-### Choose where Claude lives
+On a third-party provider, features that need a claude.ai account aren't available, such as [plan usage bars](#check-account-and-usage), [voice dictation](https://code.claude.com/docs/en/voice-dictation.md), and [resuming cloud sessions](https://code.claude.com/docs/en/vs-code-guide.md#resume-cloud-sessions-from-claude-ai).
 
-You can drag the Claude panel to reposition it anywhere in VS Code. Grab the panel's tab or title bar and drag it to:
+### Sign in to a Claude apps gateway
 
-* **Secondary sidebar**: the right side of the window. Keeps Claude visible while you code.
-* **Primary sidebar**: the left sidebar with icons for Explorer, Search, etc.
-* **Editor area**: opens Claude as a tab alongside your files. Useful for side tasks.
+If your organization runs a [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway), you can sign in to it from the chat panel once the [gateway URL is set](https://code.claude.com/docs/en/claude-apps-gateway#set-the-gateway-url) on your computer. Requires Claude Code v2.1.316 or later.
 
-<Tip>
-  Use the sidebar for your main Claude session and open additional tabs for side tasks. Claude remembers your preferred location. The Activity Bar sessions list icon is separate from the Claude panel: the sessions list is always visible in the Activity Bar, while the Claude panel icon only appears there when the panel is docked to the left sidebar.
-</Tip>
+**1. Open the sign-in screen**
 
-### Run multiple conversations
+If you see a conversation in place of the sign-in screen, type `/` in the prompt box and select **Sign in to Cloud gateway**. If you don't see that entry, select **Switch account**.
 
-Use **Open in New Tab** or **Open in New Window** from the Command Palette to start additional conversations. Each conversation maintains its own history and context, allowing you to work on different tasks in parallel.
+**2. Select the gateway**
 
-When using tabs, a small colored dot on the spark icon indicates status: blue means a permission request is pending, orange means Claude finished while the tab was hidden.
+On the sign-in screen, click the button labeled **Cloud gateway**.
 
-### Switch to terminal mode
+**3. Check the gateway's identity**
 
-By default, the extension opens a graphical chat panel. If you prefer the CLI-style interface, open the [Use Terminal setting](vscode://settings/claudeCode.useTerminal) and check the box.
+Compare the gateway URL and any certificate fingerprint you're shown with what your administrator published. If either differs, click **Cancel sign-in** and tell your administrator. Otherwise, click **Sign in** for the URL and **Yes, trust this gateway** for the fingerprint.
 
-You can also open VS Code settings (`Cmd+,` on Mac or `Ctrl+,` on Windows/Linux), go to Extensions → Claude Code, and check **Use Terminal**.
+**4. Check the code in your browser**
 
-## Manage plugins
+On the page that opens in your browser, check that the code matches the one in the chat panel. If it does, continue and sign in with your work account. If it doesn't, close the page and tell your administrator.
 
-The VS Code extension includes a graphical interface for installing and managing [plugins](/en/plugins). Type `/plugins` in the prompt box to open the **Manage plugins** interface.
+If the sign-in screen shows a message that ends with `managed by your organization and must be completed in the terminal.`, update the VS Code extension. If the message stays, or you'd rather not update, [install the Claude Code CLI](https://code.claude.com/docs/en/setup.md), click **Run `claude` in terminal**, and run `/login` there.
 
-### Install plugins
+### Check account and usage
 
-The plugin dialog shows two tabs: **Plugins** and **Marketplaces**.
+To see your plan usage or a session's cost, type `/usage` in the [prompt box](https://code.claude.com/docs/en/vs-code-guide.md#use-the-prompt-box). The figures in the dialog that opens depend on how you signed in:
 
-In the Plugins tab:
-
-* **Installed plugins** appear at the top with toggle switches to enable or disable them
-* **Available plugins** from your configured marketplaces appear below
-* Search to filter plugins by name or description
-* Click **Install** on any available plugin
-
-When you install a plugin, choose the installation scope:
-
-* **Install for you**: available in all your projects (user scope)
-* **Install for this project**: shared with project collaborators (project scope)
-* **Install locally**: only for you, only in this repository (local scope)
-
-### Manage marketplaces
-
-Switch to the **Marketplaces** tab to add or remove plugin sources:
-
-* Enter a GitHub repo, URL, or local path to add a new marketplace
-* Click the refresh icon to update a marketplace's plugin list
-* Click the trash icon to remove a marketplace
-
-After making changes, a banner prompts you to restart Claude Code to apply the updates.
-
-<Note>
-  Plugin management in VS Code uses the same CLI commands under the hood. Plugins and marketplaces you configure in the extension are also available in the CLI, and vice versa.
-</Note>
-
-For more about the plugin system, see [Plugins](/en/plugins) and [Plugin marketplaces](/en/plugin-marketplaces).
-
-## Automate browser tasks with Chrome
-
-Connect Claude to your Chrome browser to test web apps, debug with console logs, and automate browser workflows without leaving VS Code. This requires the [Claude in Chrome extension](https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn) version 1.0.36 or higher.
-
-Type `@browser` in the prompt box followed by what you want Claude to do:
-
-```text  theme={null}
-@browser go to localhost:3000 and check the console for errors
-```
-
-You can also open the attachment menu to select specific browser tools like opening a new tab or reading page content.
-
-Claude opens new tabs for browser tasks and shares your browser's login state, so it can access any site you're already signed into.
-
-For setup instructions, the full list of capabilities, and troubleshooting, see [Use Claude Code with Chrome](/en/chrome).
-
-## VS Code commands and shortcuts
-
-Open the Command Palette (`Cmd+Shift+P` on Mac or `Ctrl+Shift+P` on Windows/Linux) and type "Claude Code" to see all available VS Code commands for the Claude Code extension.
-
-Some shortcuts depend on which panel is "focused" (receiving keyboard input). When your cursor is in a code file, the editor is focused. When your cursor is in Claude's prompt box, Claude is focused. Use `Cmd+Esc` / `Ctrl+Esc` to toggle between them.
-
-<Note>
-  These are VS Code commands for controlling the extension. Not all built-in Claude Code commands are available in the extension. See [VS Code extension vs. Claude Code CLI](#vs-code-extension-vs-claude-code-cli) for details.
-</Note>
-
-| Command                    | Shortcut                                                 | Description                                                                          |
-| -------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| Focus Input                | `Cmd+Esc` (Mac) / `Ctrl+Esc` (Windows/Linux)             | Toggle focus between editor and Claude                                               |
-| Open in Side Bar           | -                                                        | Open Claude in the left sidebar                                                      |
-| Open in Terminal           | -                                                        | Open Claude in terminal mode                                                         |
-| Open in New Tab            | `Cmd+Shift+Esc` (Mac) / `Ctrl+Shift+Esc` (Windows/Linux) | Open a new conversation as an editor tab                                             |
-| Open in New Window         | -                                                        | Open a new conversation in a separate window                                         |
-| New Conversation           | `Cmd+N` (Mac) / `Ctrl+N` (Windows/Linux)                 | Start a new conversation (requires Claude to be focused)                             |
-| Insert @-Mention Reference | `Option+K` (Mac) / `Alt+K` (Windows/Linux)               | Insert a reference to the current file and selection (requires editor to be focused) |
-| Show Logs                  | -                                                        | View extension debug logs                                                            |
-| Logout                     | -                                                        | Sign out of your Anthropic account                                                   |
-
-## Configure settings
-
-The extension has two types of settings:
-
-* **Extension settings** in VS Code: control the extension's behavior within VS Code. Open with `Cmd+,` (Mac) or `Ctrl+,` (Windows/Linux), then go to Extensions → Claude Code. You can also type `/` and select **General Config** to open settings.
-* **Claude Code settings** in `~/.claude/settings.json`: shared between the extension and CLI. Use for allowed commands, environment variables, hooks, and MCP servers. See [Settings](/en/settings) for details.
-
-<Tip>
-  Add `"$schema": "https://json.schemastore.org/claude-code-settings.json"` to your `settings.json` to get autocomplete and inline validation for all available settings directly in VS Code.
-</Tip>
-
-### Extension settings
-
-| Setting                           | Default   | Description                                                                                           |
-| --------------------------------- | --------- | ----------------------------------------------------------------------------------------------------- |
-| `selectedModel`                   | `default` | Model for new conversations. Change per-session with `/model`.                                        |
-| `useTerminal`                     | `false`   | Launch Claude in terminal mode instead of graphical panel                                             |
-| `initialPermissionMode`           | `default` | Controls approval prompts: `default` (ask each time), `plan`, `acceptEdits`, or `bypassPermissions`   |
-| `preferredLocation`               | `panel`   | Where Claude opens: `sidebar` (right) or `panel` (new tab)                                            |
-| `autosave`                        | `true`    | Auto-save files before Claude reads or writes them                                                    |
-| `useCtrlEnterToSend`              | `false`   | Use Ctrl/Cmd+Enter instead of Enter to send prompts                                                   |
-| `enableNewConversationShortcut`   | `true`    | Enable Cmd/Ctrl+N to start a new conversation                                                         |
-| `hideOnboarding`                  | `false`   | Hide the onboarding checklist (graduation cap icon)                                                   |
-| `respectGitIgnore`                | `true`    | Exclude .gitignore patterns from file searches                                                        |
-| `environmentVariables`            | `[]`      | Set environment variables for the Claude process. Use Claude Code settings instead for shared config. |
-| `disableLoginPrompt`              | `false`   | Skip authentication prompts (for third-party provider setups)                                         |
-| `allowDangerouslySkipPermissions` | `false`   | Bypass all permission prompts. **Use with extreme caution.**                                          |
-| `claudeProcessWrapper`            | -         | Executable path used to launch the Claude process                                                     |
-
-## VS Code extension vs. Claude Code CLI
-
-Claude Code is available as both a VS Code extension (graphical panel) and a CLI (command-line interface in the terminal). Some features are only available in the CLI. If you need a CLI-only feature, run `claude` in VS Code's integrated terminal.
-
-| Feature             | CLI                 | VS Code Extension                                                                    |
-| ------------------- | ------------------- | ------------------------------------------------------------------------------------ |
-| Commands and skills | [All](/en/commands) | Subset (type `/` to see available)                                                   |
-| MCP server config   | Yes                 | Partial (add servers via CLI; manage existing servers with `/mcp` in the chat panel) |
-| Checkpoints         | Yes                 | Yes                                                                                  |
-| `!` bash shortcut   | Yes                 | No                                                                                   |
-| Tab completion      | Yes                 | No                                                                                   |
-
-### Rewind with checkpoints
-
-The VS Code extension supports checkpoints, which track Claude's file edits and let you rewind to a previous state. Hover over any message to reveal the rewind button, then choose from three options:
-
-* **Fork conversation from here**: start a new conversation branch from this message while keeping all code changes intact
-* **Rewind code to here**: revert file changes back to this point in the conversation while keeping the full conversation history
-* **Fork conversation and rewind code**: start a new conversation branch and revert file changes to this point
-
-For full details on how checkpoints work and their limitations, see [Checkpointing](/en/checkpointing).
-
-### Run CLI in VS Code
-
-To use the CLI while staying in VS Code, open the integrated terminal (`` Ctrl+` `` on Windows/Linux or `` Cmd+` `` on Mac) and run `claude`. The CLI automatically integrates with your IDE for features like diff viewing and diagnostic sharing.
-
-If using an external terminal, run `/ide` inside Claude Code to connect it to VS Code.
-
-### Switch between extension and CLI
-
-The extension and CLI share the same conversation history. To continue an extension conversation in the CLI, run `claude --resume` in the terminal. This opens an interactive picker where you can search for and select your conversation.
-
-### Include terminal output in prompts
-
-Reference terminal output in your prompts using `@terminal:name` where `name` is the terminal's title. This lets Claude see command output, error messages, or logs without copy-pasting.
-
-### Monitor background processes
-
-When Claude runs long-running commands, the extension shows progress in the status bar. However, visibility for background tasks is limited compared to the CLI. For better visibility, have Claude output the command so you can run it in VS Code's integrated terminal.
-
-### Connect to external tools with MCP
-
-MCP (Model Context Protocol) servers give Claude access to external tools, databases, and APIs.
-
-To add an MCP server, open the integrated terminal (`` Ctrl+` `` or `` Cmd+` ``) and run:
-
-```bash  theme={null}
-claude mcp add --transport http github https://api.githubcopilot.com/mcp/
-```
-
-Once configured, ask Claude to use the tools (e.g., "Review PR #456").
-
-To manage MCP servers without leaving VS Code, type `/mcp` in the chat panel. The MCP management dialog lets you enable or disable servers, reconnect to a server, and manage OAuth authentication. See the [MCP documentation](/en/mcp) for available servers.
-
-## Work with git
-
-Claude Code integrates with git to help with version control workflows directly in VS Code. Ask Claude to commit changes, create pull requests, or work across branches.
-
-### Create commits and pull requests
-
-Claude can stage changes, write commit messages, and create pull requests based on your work:
-
-```text  theme={null}
-> commit my changes with a descriptive message
-> create a pr for this feature
-> summarize the changes I've made to the auth module
-```
-
-When creating pull requests, Claude generates descriptions based on the actual code changes and can add context about testing or implementation decisions.
-
-### Use git worktrees for parallel tasks
-
-Use the `--worktree` (`-w`) flag to start Claude in an isolated worktree with its own files and branch:
-
-```bash  theme={null}
-claude --worktree feature-auth
-```
-
-Each worktree maintains independent file state while sharing git history. This prevents Claude instances from interfering with each other when working on different tasks. For more details, see [Run parallel sessions with Git worktrees](/en/common-workflows#run-parallel-claude-code-sessions-with-git-worktrees).
-
-## Use third-party providers
-
-By default, Claude Code connects directly to Anthropic's API. If your organization uses Amazon Bedrock, Google Vertex AI, or Microsoft Foundry to access Claude, configure the extension to use your provider instead:
-
-<Steps>
-  <Step title="Disable login prompt">
-    Open the [Disable Login Prompt setting](vscode://settings/claudeCode.disableLoginPrompt) and check the box.
-
-    You can also open VS Code settings (`Cmd+,` on Mac or `Ctrl+,` on Windows/Linux), search for "Claude Code login", and check **Disable Login Prompt**.
-  </Step>
-
-  <Step title="Configure your provider">
-    Follow the setup guide for your provider:
-
-    * [Claude Code on Amazon Bedrock](/en/amazon-bedrock)
-    * [Claude Code on Google Vertex AI](/en/google-vertex-ai)
-    * [Claude Code on Microsoft Foundry](/en/microsoft-foundry)
-
-    These guides cover configuring your provider in `~/.claude/settings.json`, which ensures your settings are shared between the VS Code extension and the CLI.
-  </Step>
-</Steps>
-
-## Security and privacy
-
-Your code stays private. Claude Code processes your code to provide assistance but does not use it to train models. For details on data handling and how to opt out of logging, see [Data and privacy](/en/data-usage).
-
-With auto-edit permissions enabled, Claude Code can modify VS Code configuration files (like `settings.json` or `tasks.json`) that VS Code may execute automatically. To reduce risk when working with untrusted code:
-
-* Enable [VS Code Restricted Mode](https://code.visualstudio.com/docs/editor/workspace-trust#_restricted-mode) for untrusted workspaces
-* Use manual approval mode instead of auto-accept for edits
-* Review changes carefully before accepting them
-
-## Fix common issues
-
-### Extension won't install
-
-* Ensure you have a compatible version of VS Code (1.98.0 or later)
-* Check that VS Code has permission to install extensions
-* Try installing directly from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code)
-
-### Spark icon not visible
-
-The Spark icon appears in the **Editor Toolbar** (top-right of editor) when you have a file open. If you don't see it:
-
-1. **Open a file**: The icon requires a file to be open. Having just a folder open isn't enough.
-2. **Check VS Code version**: Requires 1.98.0 or higher (Help → About)
-3. **Restart VS Code**: Run "Developer: Reload Window" from the Command Palette
-4. **Disable conflicting extensions**: Temporarily disable other AI extensions (Cline, Continue, etc.)
-5. **Check workspace trust**: The extension doesn't work in Restricted Mode
-
-Alternatively, click "✱ Claude Code" in the **Status Bar** (bottom-right corner). This works even without a file open. You can also use the **Command Palette** (`Cmd+Shift+P` / `Ctrl+Shift+P`) and type "Claude Code".
-
-### Claude Code never responds
-
-If Claude Code isn't responding to your prompts:
-
-1. **Check your internet connection**: Ensure you have a stable internet connection
-2. **Start a new conversation**: Try starting a fresh conversation to see if the issue persists
-3. **Try the CLI**: Run `claude` from the terminal to see if you get more detailed error messages
-
-If problems persist, [file an issue on GitHub](https://github.com/anthropics/claude-code/issues) with details about the error.
-
-## Uninstall the extension
-
-To uninstall the Claude Code extension:
-
-1. Open the Extensions view (`Cmd+Shift+X` on Mac or `Ctrl+Shift+X` on Windows/Linux)
-2. Search for "Claude Code"
-3. Click **Uninstall**
-
-To also remove extension data and reset all settings:
-
-```bash  theme={null}
-rm -rf ~/.vscode/globalStorage/anthropic.claude-code
-```
-
-For additional help, see the [troubleshooting guide](/en/troubleshooting).
+* **A claude.ai subscription**: you see bars for your plan limits and a [breakdown of what counts against them](https://code.claude.com/docs/en/costs.md#plan-usage-breakdown)
+* **Sign-ins without plan limits, such as an API key or a third-party provider**: you see this session's cost and token usage
 
 ## Next steps
 
-Now that you have Claude Code set up in VS Code:
+These pages cover everyday tasks, fixes, settings, and policies for the VS Code extension:
 
-* [Explore common workflows](/en/common-workflows) to get the most out of Claude Code
-* [Set up MCP servers](/en/mcp) to extend Claude's capabilities with external tools. Add servers using the CLI, then manage them with `/mcp` in the chat panel.
-* [Configure Claude Code settings](/en/settings) to customize allowed commands, hooks, and more. These settings are shared between the extension and CLI.
+* [Use the VS Code extension](https://code.claude.com/docs/en/vs-code-guide.md): chat with Claude, review edits, manage sessions, and connect tools
+* [Troubleshoot the VS Code extension](https://code.claude.com/docs/en/vs-code-troubleshooting.md): look up an error or fix a chat panel that doesn't open
+* [Settings and shortcuts](https://code.claude.com/docs/en/vs-code-settings.md): move the chat panel, find a shortcut, or [use a screen reader](https://code.claude.com/docs/en/vs-code-settings.md#use-a-screen-reader)
+* [VS Code extension vs. Claude Code CLI](https://code.claude.com/docs/en/vs-code-settings.md#vs-code-extension-vs-claude-code-cli): see what they share and what's CLI-only
+* [Disable or uninstall the VS Code extension](https://code.claude.com/docs/en/vs-code-settings.md#uninstall-the-extension): turn it off or remove it
+* [Security](https://code.claude.com/docs/en/security.md) and [data usage](https://code.claude.com/docs/en/data-usage.md): Claude Code's safeguards and data policies
